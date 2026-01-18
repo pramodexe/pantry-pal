@@ -11,3 +11,10 @@ function listItems() {
 }
 
 module.exports = { addItem, listItems };
+
+function removeItem(id) {
+  const i = items.findIndex((it) => it.id === id);
+  if (i !== -1) items.splice(i, 1);
+}
+
+module.exports.removeItem = removeItem;
