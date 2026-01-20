@@ -1,0 +1,20 @@
+const items = [];
+
+function addItem(name, qty, expires) {
+  const item = { id: items.length + 1, name, qty, expires };
+  items.push(item);
+  return item;
+}
+
+function listItems() {
+  return items;
+}
+
+module.exports = { addItem, listItems };
+
+function removeItem(id) {
+  const i = items.findIndex((it) => it.id === id);
+  if (i !== -1) items.splice(i, 1);
+}
+
+module.exports.removeItem = removeItem;
