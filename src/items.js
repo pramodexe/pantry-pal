@@ -1,7 +1,7 @@
 const items = [];
 
-function addItem(name, qty, expires) {
-  const item = { id: items.length + 1, name, qty, expires };
+function addItem(name, qty, expires, category = 'other') {
+  const item = { id: items.length + 1, name, qty, expires, category };
   items.push(item);
   return item;
 }
