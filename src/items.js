@@ -18,3 +18,9 @@ function removeItem(id) {
 }
 
 module.exports.removeItem = removeItem;
+
+function byCategory(category) {
+  return items.filter((it) => it.category === category);
+}
+
+module.exports.byCategory = byCategory;
