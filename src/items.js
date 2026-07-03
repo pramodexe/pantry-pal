@@ -1,8 +1,10 @@
-const items = [];
+const { load, save } = require('./storage');
+const items = load();
 
 function addItem(name, qty, expires, category = 'other') {
   const item = { id: items.length + 1, name, qty, expires, category };
   items.push(item);
+  save(items);
   return item;
 }
 
