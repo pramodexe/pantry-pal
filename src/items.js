@@ -2,7 +2,8 @@ const { load, save } = require('./storage');
 const items = load();
 
 function addItem(name, qty, expires, category = 'other') {
-  const item = { id: items.length + 1, name, qty, expires, category };
+  const nextId = items.reduce((max, it) => Math.max(max, it.id), 0) + 1;
+  const item = { id: nextId, name, qty, expires, category };
   items.push(item);
   save(items);
   return item;
